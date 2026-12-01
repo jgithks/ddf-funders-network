@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DDF Funders Network</title>
+<meta name="description" content="Which foundations pool money with the Doris Duke Foundation? Explore the funders and shared grant programs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f4; --panel:#ffffff; --ink:#17212b; --muted:#5b6773; --faint:#9aa5b1; --line:#d5dbe1;
+    --arts:#d6336c; --child:#6f4cf0; --env:#e8590c; --med:#0b8a8a; --focus:#0b5fff;
+    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+    --sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.45}
+  button,select,input{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+  header{padding:28px 28px 8px;max-width:1280px;margin:0 auto}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,68px);line-height:1;margin:0 0 8px;letter-spacing:-.01em}
+  .lede{margin:0;color:var(--muted);max-width:62ch}
+  main{max-width:1280px;margin:0 auto;padding:16px 28px 40px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
+  .controls{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center}
+  .areas{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+  .chip i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .chip[aria-pressed="true"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c);font-weight:600}
+  .field{display:flex;align-items:center;gap:8px}
+  .field label{color:var(--muted)}
+  select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;min-height:36px;max-width:260px}
+  .time{display:flex;align-items:center;gap:12px;flex:1 1 320px;min-width:260px}
+  .time input[type=range]{flex:1;accent-color:var(--ink);min-width:120px}
+  .btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 12px;cursor:pointer;min-height:36px}
+  .btn:hover{border-color:var(--muted)}
+  .yr{font-variant-numeric:tabular-nums;min-width:2.5em}
+  .stage{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  svg#net{display:block;width:100%;height:auto;aspect-ratio:1000/720;touch-action:none;cursor:grab}
+  svg#net:active{cursor:grabbing}
+  .year-mark{position:absolute;left:16px;top:8px;font-family:var(--serif);font-size:56px;color:#c3cbd3;pointer-events:none;font-variant-numeric:tabular-nums}
+  .tools{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .zoom{width:38px;height:38px;padding:0;font-size:20px;line-height:1}
+  .counts{position:absolute;right:12px;bottom:12px;display:flex;gap:8px}
+  .link-pill{border:1px solid var(--line);background:rgba(255,255,255,.92);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+  .link-pill:hover{border-color:var(--muted)}
+  .link-pill b{font-weight:600}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:13px;margin-top:12px;align-items:center}
+  .legend svg{vertical-align:middle;margin-right:6px}
+  details.about{margin-top:12px;color:var(--muted);font-size:14px}
+  details.about summary{cursor:pointer;color:var(--ink);font-weight:600;min-height:32px;display:flex;align-items:center}
+  details.about p{max-width:70ch;margin:6px 0}
+  a{color:#0b5a6b}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;min-height:260px;max-height:760px;overflow:auto}
+  .panel h2{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.1;margin:6px 0 10px}
+  .panel h3{font-size:14px;margin:16px 0 6px;color:var(--muted);font-weight:600}
+  .back{background:none;border:0;padding:4px 0;color:var(--focus);cursor:pointer;min-height:32px}
+  .back:hover{text-decoration:underline}
+  .meta{color:var(--muted);margin:2px 0}
+  .list{list-style:none;margin:0;padding:0}
+  .list li+li{border-top:1px solid var(--line)}
+  .row{display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:none;border:0;padding:10px 4px;cursor:pointer;min-height:44px}
+  .row:hover{background:#f4f6f8}
+  .row .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .row .sub{margin-left:auto;color:var(--muted);font-size:13px;white-space:nowrap}
+  .empty{color:var(--muted)}
+  .empty p{margin:0 0 10px}
+  .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;color:#fff;background:var(--c)}
+  .search{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 10px;margin:8px 0 6px;min-height:40px}
+  #tip{position:fixed;z-index:10;pointer-events:none;background:var(--ink);color:#fff;padding:8px 10px;border-radius:8px;font-size:13px;max-width:280px;display:none}
+  #tip b{font-weight:600}
+  .node{cursor:pointer;outline:none}
+  .node:focus-visible .ring{stroke:var(--focus);stroke-width:3}
+  .label{font-size:11px;fill:#2a3541;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+  .label.light{fill:#6b7782}
+  @media (max-width:900px){
+    main{grid-template-columns:1fr;padding:12px 16px 32px}
+    header{padding:20px 16px 4px}
+    .panel{max-height:none}
+    .year-mark{font-size:40px}
+    svg#net{aspect-ratio:1000/800}
+    .counts{position:static;justify-content:flex-end;padding:8px 12px;border-top:1px solid var(--line)}
+    .tools{top:8px;right:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>DDF Funders Network</h1>
+  <p class="lede">Foundations that put money into shared grant programs alongside the Doris Duke Foundation (DDF). Select a dot or a line to see who funds what.</p>
+</header>
+
+<main>
+  <div class="controls">
+    <div class="areas" id="areas" role="group" aria-label="Filter by DDF program area"></div>
+    <div class="field"><label for="prog">Grant program</label><select id="prog"></select></div>
+    <div class="time">
+      <button class="btn" id="play" type="button" aria-label="Play timeline">&#9654; Play</button>
+      <span class="yr" id="y0">2008</span>
+      <input id="year" type="range" min="2008" max="2026" step="1" value="2026" aria-label="Show programs started up to this year">
+      <span class="yr" id="y1">2026</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="stage">
+      <div class="year-mark" id="yearMark" aria-hidden="true"></div>
+      <svg id="net" viewBox="0 0 1000 720" role="img" aria-label="Network of funders connected to the Doris Duke Foundation"></svg>
+      <div class="tools">
+        <button class="btn zoom" id="zin" aria-label="Zoom in" type="button">+</button>
+        <button class="btn zoom" id="zout" aria-label="Zoom out" type="button">&minus;</button>
+        <button class="btn" id="reset" type="button">Reset</button>
+      </div>
+      <div class="counts">
+        <button class="link-pill" id="showFunders" type="button"><b id="nF">0</b> funders</button>
+        <button class="link-pill" id="showPrograms" type="button"><b id="nP">0</b> programs</button>
+      </div>
+    </div>
+    <div class="legend" id="legend"></div>
+    <details class="about">
+      <summary>About this data</summary>
+      <p>Each dot represents a funder. Its size shows the funder's endowment, and its color shows the DDF program area. A dot split into colors funds in more than one area. A line joins funders in the same program; lines to DDF are darker and thicker for larger programs.</p>
+      <p>Faint dots are funders whose endowment I could not find. Faint does not mean small. Some funder lists are the full roster of a larger fund (Mosaic, Artist Relief), not only DDF's partners. Facts come from public announcements, linked from each program.</p>
+      <p><a href="how-claude-built-this.html">How Claude built this network visualization</a></p>
+    </details>
+  </section>
+
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+  "use strict";
+  var D = window.DDF_DATA, P = D.P, E = D.E, WEB = D.WEB;
+  var AREAS = [
+    {id:"Arts", c:"#d6336c"}, {id:"Child Well-being", c:"#6f4cf0"},
+    {id:"Environment", c:"#e8590c"}, {id:"Medical Research", c:"#0b8a8a"}
+  ];
+  var COLOR = {}; AREAS.forEach(function(a){COLOR[a.id]=a.c;});
+  var W = 1000, H = 720, CX = W/2, CY = H/2 + 10;
+  var Y0 = d3.min(P, function(p){return p.y;}), Y1 = d3.max(P, function(p){return p.y;});
+
+  /* ---------- build nodes and links ---------- */
+  var byName = {};
+  function node(name){
+    if(!byName[name]) byName[name] = {id:name, programs:[], areas:[], end:E[name]?E[name][0]:null};
+    return byName[name];
+  }
+  P.forEach(function(p,i){
+    p.i = i;
+    p.f.forEach(function(f){
+      var n = node(f); n.programs.push(p);
+      if(n.areas.indexOf(p.pr)<0) n.areas.push(p.pr);
+    });
+  });
+  var nodes = Object.keys(byName).map(function(k){return byName[k];});
+  var ddf = byName["DDF"]; ddf.isDDF = true;
+  nodes.forEach(function(n){
+    n.r = n.isDDF ? 12 : (n.end ? 6 + Math.sqrt(n.end)*3.8 : 6);
+    n.faint = !n.isDDF && !n.end;
+  });
+
+  var linkMap = {};
+  function addLink(a,b,p){
+    var k = a<b ? a+"|"+b : b+"|"+a;
+    if(!linkMap[k]) linkMap[k] = {source:a,target:b,programs:[],dd:(a==="DDF"||b==="DDF")};
+    linkMap[k].programs.push(p);
+  }
+  P.forEach(function(p){
+    for(var i=0;i<p.f.length;i++) for(var j=i+1;j<p.f.length;j++) addLink(p.f[i],p.f[j],p);
+  });
+  var links = Object.keys(linkMap).map(function(k){return linkMap[k];});
+  links.forEach(function(l){
+    var amts = l.programs.map(function(p){return p.amt||0;});
+    var m = d3.max(amts);
+    l.w = l.dd ? (m ? 1 + Math.log10(m+1)*1.3 : 1) : 0.6;
+    l.dashed = l.dd && !m;
+  });
+
+  /* anchors keep each program area's funders clustered */
+  var anchorAngle = {"Arts":Math.PI, "Environment":-Math.PI/4, "Child Well-being":Math.PI/3.2, "Medical Research":Math.PI*0.08};
+  nodes.forEach(function(n){
+    if(n.isDDF){ n.fx = CX; n.fy = CY; return; }
+    var ax=0, ay=0;
+    n.areas.forEach(function(a){ ax += Math.cos(anchorAngle[a]); ay += Math.sin(anchorAngle[a]); });
+    n.ax = CX + 270*ax/n.areas.length; n.ay = CY + 220*ay/n.areas.length;
+    n.x = n.ax + (Math.random()-.5)*40; n.y = n.ay + (Math.random()-.5)*40;
+  });
+  var rnd = d3.randomLcg(7);
+  nodes.forEach(function(n){ if(!n.isDDF){ n.x = n.ax + (rnd()-.5)*60; n.y = n.ay + (rnd()-.5)*60; } });
+
+  var sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links).id(function(d){return d.id;})
+      .distance(function(l){return l.dd?110:45;}).strength(function(l){return l.dd?0.2:0.015;}))
+    .force("charge", d3.forceManyBody().strength(-28))
+    .force("x", d3.forceX(function(d){return d.ax||CX;}).strength(0.09))
+    .force("y", d3.forceY(function(d){return d.ay||CY;}).strength(0.09))
+    .force("collide", d3.forceCollide(function(d){return d.r+3;}).iterations(2))
+    .stop();
+  for(var t=0;t<420;t++) sim.tick();
+  /* scale the finished layout to fill the canvas, keeping DDF at the center */
+  (function fit(){
+    var maxDx = 0, maxDy = 0;
+    nodes.forEach(function(n){
+      maxDx = Math.max(maxDx, Math.abs(n.x-CX)+n.r+34);
+      maxDy = Math.max(maxDy, Math.abs(n.y-CY)+n.r+18);
+    });
+    var s = Math.min((W/2-20)/maxDx, (H/2-20)/maxDy);
+    nodes.forEach(function(n){ n.x = CX + (n.x-CX)*s; n.y = CY + (n.y-CY)*s; });
+  })();
+
+  /* ---------- svg ---------- */
+  var svg = d3.select("#net");
+  var root = svg.append("g");
+  var gLinks = root.append("g");
+  var gHit = root.append("g");
+  var gNodes = root.append("g");
+
+  var linkSel = gLinks.selectAll("line").data(links).join("line")
+    .attr("x1",function(d){return d.source.x;}).attr("y1",function(d){return d.source.y;})
+    .attr("x2",function(d){return d.target.x;}).attr("y2",function(d){return d.target.y;})
+    .attr("stroke-width",function(d){return d.w;})
+    .attr("stroke-dasharray",function(d){return d.dashed?"3 3":null;})
+    .attr("stroke-linecap","round");
+
+  /* wide invisible hit lines, DDF links only (no hover between two non-DDF funders) */
+  var hitSel = gHit.selectAll("line").data(links.filter(function(l){return l.dd;})).join("line")
+    .attr("x1",function(d){return d.source.x;}).attr("y1",function(d){return d.source.y;})
+    .attr("x2",function(d){return d.target.x;}).attr("y2",function(d){return d.target.y;})
+    .attr("stroke","transparent").attr("stroke-width",14).style("cursor","pointer");
+
+  var nodeSel = gNodes.selectAll("g.node").data(nodes).join("g").attr("class","node")
+    .attr("transform",function(d){return "translate("+d.x+","+d.y+")";})
+    .attr("tabindex",0).attr("role","button")
+    .attr("aria-label",function(d){return d.isDDF?"Doris Duke Foundation":d.id+", "+d.programs.length+" program"+(d.programs.length>1?"s":"")+" with DDF";});
+
+  nodeSel.each(function(d){
+    var g = d3.select(this);
+    if(d.isDDF){
+      g.append("circle").attr("class","ring").attr("r",d.r).attr("fill","#17212b").attr("stroke","#fff").attr("stroke-width",2);
+    } else if(d.areas.length===1){
+      g.append("circle").attr("class","ring").attr("r",d.r).attr("fill",COLOR[d.areas[0]])
+        .attr("fill-opacity",d.faint?0.25:0.9).attr("stroke",COLOR[d.areas[0]]).attr("stroke-width",d.faint?1.2:0);
+    } else {
+      var arc = d3.arc().innerRadius(0).outerRadius(d.r);
+      var pie = d3.pie().sort(null).value(1)(d.areas);
+      g.selectAll("path").data(pie).join("path").attr("d",arc)
+        .attr("fill",function(s){return COLOR[s.data];}).attr("fill-opacity",d.faint?0.35:0.9);
+      g.append("circle").attr("class","ring").attr("r",d.r).attr("fill","none").attr("stroke","#fff").attr("stroke-width",1);
+    }
+    /* invisible larger target so small dots are easy to hit on phones */
+    g.append("circle").attr("class","target").attr("r",Math.max(d.r,15)).attr("fill","transparent");
+  });
+
+  var labelSel = gNodes.selectAll("text.label").data(nodes).join("text")
+    .attr("class",function(d){return "label"+((d.programs.length>1||d.end||d.isDDF)?"":" light");})
+    .attr("x",function(d){return d.x;}).attr("y",function(d){return d.y+d.r+12;})
+    .attr("text-anchor","middle").text(function(d){return d.isDDF?"Doris Duke Foundation":d.id;});
+
+  /* ---------- state ---------- */
+  var state = {year:Y1, area:null, program:null, sel:null, view:{type:"home"}, prev:null, playing:false};
+  var tip = document.getElementById("tip");
+  var panel = document.getElementById("panel");
+
+  function progActive(p){
+    return p.y <= state.year && (!state.area || p.pr===state.area) && (!state.program || p===state.program);
+  }
+  function nodeActive(n){ return n.isDDF || n.programs.some(progActive); }
+  function activeFunderCount(){ return nodes.filter(function(n){return !n.isDDF && nodeActive(n);}).length; }
+  function activeProgramCount(){ return P.filter(progActive).length; }
+
+  function highlightSets(){
+    var s = state.sel; if(!s) return null;
+    var keepN = {}, keepL = {};
+    if(s.type==="funder"){
+      var n = byName[s.id]; keepN[n.id]=true;
+      links.forEach(function(l,i){
+        var a=l.source.id, b=l.target.id;
+        if((a===n.id||b===n.id) && l.programs.some(progActive)){ keepL[i]=true; keepN[a]=keepN[b]=true; }
+      });
+    } else {
+      var p = s.program;
+      p.f.forEach(function(f){keepN[f]=true;});
+      links.forEach(function(l,i){ if(l.programs.indexOf(p)>=0) keepL[i]=true; });
+    }
+    return {n:keepN,l:keepL};
+  }
+
+  function paint(){
+    var hs = highlightSets();
+    var sel = state.sel;
+    nodeSel.style("display",null)
+      .attr("opacity",function(d){
+        if(!nodeActive(d)) return 0.06;
+        if(hs && !hs.n[d.id]) return 0.12;
+        return 1;
+      })
+      .style("pointer-events",function(d){return nodeActive(d)?"auto":"none";})
+      .attr("tabindex",function(d){return nodeActive(d)?0:-1;});
+    nodeSel.select(".ring").attr("stroke",function(d){
+      if(hs && hs.n[d.id] && sel && ((sel.type==="program"&&!d.isDDF)||(sel.type==="funder"&&d.id===sel.id))) return "#0b5fff";
+      if(d.isDDF) return "#fff";
+      return d.areas.length===1 && d.faint ? COLOR[d.areas[0]] : (d.areas.length>1?"#fff":COLOR[d.areas[0]]);
+    }).attr("stroke-width",function(d){
+      if(hs && hs.n[d.id] && sel && ((sel.type==="program"&&!d.isDDF)||(sel.type==="funder"&&d.id===sel.id))) return 2.5;
+      return d.isDDF?2:(d.faint?1.2:(d.areas.length>1?1:0));
+    });
+    linkSel.attr("stroke",function(d,i){
+      var act = d.programs.some(progActive);
+      if(!act) return "transparent";
+      if(hs){ if(!hs.l[i]) return "#c9d0d7"; return d.dd ? "#17212b" : "#6b7782"; }
+      return d.dd ? "#7a8794" : "#9aa5b1";
+    }).attr("stroke-opacity",function(d,i){
+      var act = d.programs.some(progActive);
+      if(!act) return 0;
+      if(hs) return hs.l[i] ? (d.dd?0.85:0.55) : 0.07;
+      return d.dd ? 0.55 : 0.16;
+    }).attr("stroke-width",function(d,i){ return (hs&&hs.l[i]&&!d.dd)?1.1:d.w; });
+    hitSel.style("pointer-events",function(d){return d.programs.some(progActive)?"stroke":"none";});
+    labelSel.attr("opacity",function(d){
+      if(!nodeActive(d)) return 0;
+      if(hs) return hs.n[d.id]?1:0.1;
+      return (d.programs.length>1||d.end||d.isDDF)?1:0;
+    });
+    document.getElementById("nF").textContent = activeFunderCount();
+    document.getElementById("nP").textContent = activeProgramCount();
+    document.getElementById("yearMark").textContent = state.year;
+    document.getElementById("y1").textContent = state.year;
+    document.querySelectorAll("#areas .chip").forEach(function(b){
+      b.setAttribute("aria-pressed", String(b.dataset.area===state.area));
+    });
+    document.getElementById("prog").value = state.program ? String(state.program.i) : "all";
+  }
+
+  /* ---------- tooltips ---------- */
+  function showTip(html, ev){
+    tip.innerHTML = html; tip.style.display = "block";
+    var x = ev.clientX + 14, y = ev.clientY + 14;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    if(x + w > innerWidth - 8) x = ev.clientX - w - 14;
+    if(y + h > innerHeight - 8) y = ev.clientY - h - 14;
+    tip.style.left = x+"px"; tip.style.top = y+"px";
+  }
+  function hideTip(){ tip.style.display = "none"; }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+  function money(m){ return m==null ? "amount not found" : "$"+(m>=1?m.toString().replace(/\.0+$/,""):m)+"M"; }
+  function endText(n){
+    if(!n.end) return "Endowment not found";
+    return "Endowment $"+n.end+"B ("+E[n.id][1]+")";
+  }
+
+  nodeSel.on("mousemove",function(ev,d){
+    if(d.isDDF){ showTip("<b>Doris Duke Foundation</b><br>Center of the network",ev); return; }
+    showTip("<b>"+esc(d.id)+"</b><br>"+d.programs.length+" program"+(d.programs.length>1?"s":"")+" with DDF<br>"+esc(endText(d))+"<br><span style='opacity:.8'>Select for details</span>",ev);
+  }).on("mouseleave",hideTip)
+    .on("click",function(ev,d){ ev.stopPropagation(); hideTip(); if(!d.isDDF) openFunder(d.id); })
+    .on("keydown",function(ev,d){ if(ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); if(!d.isDDF) openFunder(d.id); } });
+
+  hitSel.on("mousemove",function(ev,d){
+    var ps = d.programs.filter(progActive);
+    var other = d.source.isDDF ? d.target : d.source;
+    showTip("<b>DDF + "+esc(other.id)+"</b><br>"+ps.map(function(p){return esc(p.n)+" ("+money(p.amt)+")";}).join("<br>"),ev);
+  }).on("mouseleave",hideTip)
+    .on("click",function(ev,d){ ev.stopPropagation(); hideTip(); var o = d.source.isDDF?d.target:d.source; openFunder(o.id); });
+
+  /* ---------- panel views ---------- */
+  function areaDot(a){ return '<span class="dot" style="background:'+COLOR[a]+'"></span>'; }
+  function backBtn(label){ return '<button class="back" type="button" data-back>&lsaquo; '+esc(label)+'</button>'; }
+
+  function homeView(){
+    return '<div class="empty"><h2>Start exploring</h2>'+
+      '<p>Select a dot to see a funder and the programs it shares with DDF.</p>'+
+      '<p>Select a line from DDF to see the programs behind it.</p>'+
+      '<p>Or browse the full lists with the <b>funders</b> and <b>programs</b> buttons on the graph.</p></div>';
+  }
+  function fundersListView(){
+    var arr = nodes.filter(function(n){return !n.isDDF;}).sort(function(a,b){
+      return b.programs.length - a.programs.length || a.id.localeCompare(b.id);
+    });
+    return backBtn("Back")+'<h2>Funders</h2><p class="meta">Most programs first, then A to Z.</p>'+
+      '<input class="search" type="search" placeholder="Search funders" aria-label="Search funders" id="fsearch">'+
+      '<ul class="list" id="flist">'+arr.map(function(n){
+        return '<li data-name="'+esc(n.id.toLowerCase())+'"><button class="row" type="button" data-funder="'+esc(n.id)+'">'+
+          areaDot(n.areas[0])+esc(n.id)+'<span class="sub">'+n.programs.length+' program'+(n.programs.length>1?'s':'')+'</span></button></li>';
+      }).join("")+'</ul>';
+  }
+  function programsListView(){
+    var arr = P.slice().sort(function(a,b){return AREAS.findIndex(function(x){return x.id===a.pr;})-AREAS.findIndex(function(x){return x.id===b.pr;}) || b.y-a.y;});
+    return backBtn("Back")+'<h2>Programs</h2><p class="meta">Grouped by DDF program area, newest first.</p>'+
+      '<ul class="list">'+arr.map(function(p){
+        return '<li><button class="row" type="button" data-program="'+p.i+'">'+areaDot(p.pr)+esc(p.n)+'<span class="sub">'+p.y+'</span></button></li>';
+      }).join("")+'</ul>';
+  }
+  function funderView(n){
+    var site = WEB[n.id];
+    var ps = n.programs.slice().sort(function(a,b){return b.y-a.y;});
+    var co = {}; ps.forEach(function(p){p.f.forEach(function(f){ if(f!=="DDF"&&f!==n.id) co[f]=1; });});
+    return backBtn(state.prev && state.prev.type==="program" ? "Back to program" : state.prev && state.prev.type==="funders" ? "Back to funders list" : "Back")+
+      '<h2>'+esc(n.id)+'</h2>'+
+      '<p class="meta">'+esc(endText(n))+(site?' &middot; <a href="'+esc(site)+'" target="_blank" rel="noopener">Website</a>':'')+'</p>'+
+      '<p class="meta"><b>'+ps.length+'</b> program'+(ps.length>1?'s':'')+' with DDF</p>'+
+      '<p class="meta"><b>'+Object.keys(co).length+'</b> other funders in those programs</p>'+
+      '<h3>Programs</h3><ul class="list">'+ps.map(function(p){
+        return '<li><button class="row" type="button" data-program="'+p.i+'">'+areaDot(p.pr)+esc(p.n)+'<span class="sub">'+p.y+'</span></button></li>';
+      }).join("")+'</ul>';
+  }
+  function programView(p){
+    return backBtn(state.prev && state.prev.type==="funder" ? "Back to "+state.prev.id : state.prev && state.prev.type==="programs" ? "Back to programs list" : "Back")+
+      '<h2>'+esc(p.n)+'</h2>'+
+      '<p class="meta"><span class="tag" style="--c:'+COLOR[p.pr]+'">'+esc(p.pr)+'</span> &nbsp;Started '+p.y+'</p>'+
+      '<p class="meta">'+esc(p.basis)+'</p>'+
+      (p.src?'<p class="meta"><a href="'+esc(p.src)+'" target="_blank" rel="noopener">Source</a></p>':'<p class="meta">No source page found.</p>')+
+      '<h3>'+p.f.length+' funders</h3><ul class="list">'+p.f.map(function(f){
+        var n = byName[f];
+        return '<li><button class="row" type="button" data-funder="'+esc(f)+'">'+areaDot(n.areas[0])+esc(f==="DDF"?"Doris Duke Foundation":f)+'</button></li>';
+      }).join("")+'</ul>';
+  }
+
+  function render(){
+    var v = state.view, html;
+    if(v.type==="home") html = homeView();
+    else if(v.type==="funders") html = fundersListView();
+    else if(v.type==="programs") html = programsListView();
+    else if(v.type==="funder") html = funderView(byName[v.id]);
+    else html = programView(P[v.i]);
+    panel.innerHTML = html;
+  }
+  function go(view, sel){
+    var cur = state.view;
+    if(cur.type!==view.type || cur.id!==view.id || cur.i!==view.i) state.prev = cur;
+    state.view = view; state.sel = sel || null;
+    render(); paint();
+  }
+  function openFunder(id){
+    if(id==="DDF") return;
+    var cur = state.view;
+    var keep = (cur.type==="funders"||cur.type==="program") ? cur : {type:"home"};
+    state.prev = keep; state.view = {type:"funder",id:id}; state.sel = {type:"funder",id:id};
+    render(); paint();
+  }
+  function openProgram(i){
+    var cur = state.view;
+    state.prev = (cur.type==="funder"||cur.type==="programs") ? cur : {type:"home"};
+    var p = P[i];
+    state.view = {type:"program",i:i}; state.sel = {type:"program",program:p};
+    state.program = null;
+    /* make sure the program is visible even if the year slider hides it */
+    if(p.y > state.year){ state.year = p.y; document.getElementById("year").value = p.y; }
+    if(state.area && state.area!==p.pr) state.area = null;
+    render(); paint();
+  }
+  function goBack(){
+    var pv = state.prev || {type:"home"};
+    state.prev = null;
+    if(pv.type==="home"){ state.view = {type:"home"}; state.sel = null; }
+    else if(pv.type==="funders"||pv.type==="programs"){ state.view = pv; state.sel = null; }
+    else if(pv.type==="funder"){ state.view = pv; state.sel = {type:"funder",id:pv.id}; }
+    else if(pv.type==="program"){ state.view = pv; state.sel = {type:"program",program:P[pv.i]}; }
+    render(); paint();
+  }
+
+  panel.addEventListener("click",function(ev){
+    var b = ev.target.closest("button"); if(!b) return;
+    if(b.hasAttribute("data-back")) return goBack();
+    if(b.dataset.funder) return openFunder(b.dataset.funder);
+    if(b.dataset.program) return openProgram(+b.dataset.program);
+  });
+  panel.addEventListener("input",function(ev){
+    if(ev.target.id!=="fsearch") return;
+    var q = ev.target.value.trim().toLowerCase();
+    document.querySelectorAll("#flist li").forEach(function(li){ li.style.display = li.dataset.name.indexOf(q)>=0 ? "" : "none"; });
+  });
+
+  document.getElementById("showFunders").onclick = function(){ state.prev = {type:"home"}; state.view = {type:"funders"}; state.sel = null; render(); paint(); };
+  document.getElementById("showPrograms").onclick = function(){ state.prev = {type:"home"}; state.view = {type:"programs"}; state.sel = null; render(); paint(); };
+
+  /* ---------- controls ---------- */
+  var areasEl = document.getElementById("areas");
+  AREAS.forEach(function(a){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.area = a.id; b.style.setProperty("--c",a.c);
+    b.setAttribute("aria-pressed","false");
+    b.innerHTML = "<i></i>"+a.id;
+    b.onclick = function(){
+      state.area = state.area===a.id ? null : a.id;
+      state.program = null;
+      if(state.sel && state.sel.type==="program" && state.area && state.sel.program.pr!==state.area){ state.sel = null; state.view = {type:"home"}; render(); }
+      paint();
+    };
+    areasEl.appendChild(b);
+  });
+
+  var progEl = document.getElementById("prog");
+  progEl.innerHTML = '<option value="all">All</option>' + P.map(function(p){return '<option value="'+p.i+'">'+esc(p.n)+'</option>';}).join("");
+  progEl.onchange = function(){
+    if(progEl.value==="all"){ state.program = null; state.sel = null; state.view = {type:"home"}; render(); paint(); return; }
+    state.area = null; openProgram(+progEl.value);
+  };
+
+  var yearEl = document.getElementById("year");
+  yearEl.min = Y0; yearEl.max = Y1; yearEl.value = Y1;
+  document.getElementById("y0").textContent = Y0;
+  yearEl.oninput = function(){ stopPlay(); state.year = +yearEl.value; paint(); };
+
+  var timer = null, playBtn = document.getElementById("play");
+  function stopPlay(){ if(timer){ clearInterval(timer); timer = null; } state.playing = false; playBtn.innerHTML = "&#9654; Play"; playBtn.setAttribute("aria-label","Play timeline"); }
+  playBtn.onclick = function(){
+    if(state.playing){ stopPlay(); return; }
+    state.playing = true; playBtn.innerHTML = "&#10074;&#10074; Pause"; playBtn.setAttribute("aria-label","Pause timeline");
+    state.sel = null; if(state.view.type==="funder"||state.view.type==="program"){ state.view = {type:"home"}; render(); }
+    state.program = null;
+    state.year = Y0; yearEl.value = Y0; paint();
+    timer = setInterval(function(){
+      if(state.year >= Y1){ stopPlay(); return; }
+      state.year++; yearEl.value = state.year; paint();
+    }, 650);
+  };
+
+  /* ---------- zoom ---------- */
+  var zoom = d3.zoom().scaleExtent([0.7,6]).on("zoom",function(ev){ root.attr("transform",ev.transform); });
+  svg.call(zoom);
+  svg.on("click",function(){ /* clicking empty space keeps current view; use Reset to clear */ });
+  document.getElementById("zin").onclick = function(){ svg.transition().duration(200).call(zoom.scaleBy,1.4); };
+  document.getElementById("zout").onclick = function(){ svg.transition().duration(200).call(zoom.scaleBy,1/1.4); };
+  document.getElementById("reset").onclick = function(){
+    stopPlay();
+    state.sel = null; state.area = null; state.program = null; state.year = Y1; yearEl.value = Y1;
+    state.view = {type:"home"}; state.prev = null;
+    render(); paint();
+    svg.transition().duration(250).call(zoom.transform, d3.zoomIdentity);
+  };
+
+  /* ---------- legend ---------- */
+  var lg = document.getElementById("legend");
+  lg.innerHTML =
+    AREAS.map(function(a){return '<span><svg width="12" height="12"><circle cx="6" cy="6" r="6" fill="'+a.c+'"/></svg>'+a.id+'</span>';}).join("")+
+    '<span><svg width="14" height="14"><circle cx="7" cy="7" r="7" fill="#d6336c"/><path d="M7 7 L7 0 A7 7 0 0 1 14 7Z" fill="#0b8a8a"/></svg>Several areas</span>'+
+    '<span><svg width="14" height="14"><circle cx="7" cy="7" r="6" fill="#6b7782" fill-opacity=".25" stroke="#6b7782"/></svg>Endowment not found</span>'+
+    '<span>Dot size = endowment</span>';
+
+  render(); paint();
+  window.__ddf = {state:state, openFunder:openFunder, openProgram:openProgram, nodes:nodes, links:links};
+})();
+</script>
+</body>
+</html>
