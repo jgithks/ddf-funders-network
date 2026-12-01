@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Claude built this network visualization</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#eef1f4;--panel:#fff;--ink:#17212b;--muted:#5b6773;--line:#d5dbe1;--you:#0b5fff;
+    --serif:"Instrument Serif",Georgia,serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+  main{max-width:760px;margin:0 auto;padding:28px 20px 64px}
+  a{color:#0b5a6b}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(34px,6vw,54px);line-height:1.05;margin:12px 0 8px}
+  h2{font-family:var(--serif);font-weight:400;font-size:30px;margin:44px 0 10px}
+  .lede{color:var(--muted);margin:0 0 8px}
+  .turn{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+  .turn.you{border-left:4px solid var(--you)}
+  .who{font-weight:600;font-size:14px;color:var(--muted);margin:0 0 6px}
+  .turn p{margin:0 0 8px}
+  .turn ul{margin:6px 0 0;padding-left:20px}
+  .note{color:var(--muted);font-size:14px}
+  :focus-visible{outline:2px solid #0b5fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">&lsaquo; Back to the DDF Funders Network</a></p>
+  <h1>How Claude built this network visualization</h1>
+  <p class="lede">The prompts I typed, in order, and what Claude did with each. Claude's replies are summarized, not copied word for word.</p>
+
+  <h2>Prompts</h2>
+
+  <div class="turn you"><p class="who">Prompt 1</p>
+    <p>Use Claude Code to create this interactive visualization: [link to the reference network]. You don't have to make it match exactly. You need to demonstrate that you used the prompts to guide the AI to make the interactive design as intuitive and easy to use as possible. Prompts to use as reference: [link to the reference prompts page]. What to submit: link to GitHub page, AI statement.</p></div>
+  <div class="turn"><p class="who">Claude</p>
+    <p>Tried to read both reference pages with a web fetch tool. The site blocks automated access, so Claude said so and asked for the topic instead of working around the block.</p></div>
+
+  <div class="turn you"><p class="who">Prompt 2</p><p>Try and open them here.</p></div>
+  <div class="turn"><p class="who">Claude</p>
+    <p>Opened both pages in the built-in browser. It found a network of about 80 funders around the Doris Duke Foundation (DDF), with a year slider, program filters, a side panel, and a 61-prompt history. The prompt history showed what the reference spent most of its effort on: small usability fixes such as hover states, larger tap targets, back buttons and a working Reset.</p></div>
+
+  <div class="turn you"><p class="who">Prompt 3 (answers to Claude's two questions)</p>
+    <p>Topic: same DDF funder data. Delivery: GitHub Pages repo.</p></div>
+  <div class="turn"><p class="who">Claude</p>
+    <p>Pulled the dataset (13 programs, 81 funders including DDF, endowments, websites) from the reference page, then checked it before using it:</p>
+    <ul>
+      <li>Read the primary sources for four programs: Humanity AI, Tribal Nations Conservation Pledge, OPT-In for Families, and the COVID-19 Fund to Retain Clinical Scientists.</li>
+      <li>Found two descriptions the sources did not support (a "five-year" term and a "first round" label) and rewrote them.</li>
+      <li>Wrote its own D3 code rather than copying the reference's. The dataset is the only thing carried over.</li>
+    </ul></div>
+
+  <h2>Design choices Claude made on its own</h2>
+  <p class="lede">These came from Claude, not from my prompts. Each one is a decision I can ask Claude to change.</p>
+  <div class="turn">
+    <ul>
+      <li><b>Layout computed once.</b> Dots stay in place while the timeline plays, so the eye can follow what appears.</li>
+      <li><b>Split-color dots.</b> A funder in several program areas shows each area's color instead of one arbitrary color.</li>
+      <li><b>Larger invisible tap targets.</b> Small dots are easy to hit on a phone.</li>
+      <li><b>No hover between two non-DDF funders.</b> Only lines that touch DDF respond, which keeps tooltips meaningful.</li>
+      <li><b>Search in the funders list, back buttons that name where they go, and a Reset that clears everything.</b></li>
+      <li><b>Keyboard access.</b> Dots can be focused and opened with Enter; focus shows as a blue ring.</li>
+    </ul>
+  </div>
+
+  <h2>Problems Claude found in its own first version</h2>
+  <div class="turn">
+    <p>Claude tested the page in a headless browser and looked at screenshots. It found and fixed:</p>
+    <ul>
+      <li>The network filled only about half the canvas, so dots and labels crowded together. Claude rescaled the layout to fill the space.</li>
+      <li>Clicking a dot left a black square focus box. Claude replaced it with a ring on the dot.</li>
+      <li>On a phone, the Funders and Programs buttons covered the graph. Claude moved them below it.</li>
+    </ul>
+  </div>
+
+  <p class="note">This page lists only what happened in this session. Prompts I add later will be added to the list above.</p>
+</main>
+</body>
+</html>
